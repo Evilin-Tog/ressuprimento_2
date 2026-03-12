@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>WMS SIL - Mockup Delphi v5</title>
+    <style>
+        /* Estilo Desktop Windows / Delphi VCL */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            color: #000;
+            font-size: 12px;
+            margin: 20px;
+        }
+        .window {
+            background-color: #f0f0f0;
+            border: 1px solid #999;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            width: 900px;
+            margin: 0 auto;
+        }
+        .title-bar {
+            background: linear-gradient(to right, #0058a3, #4b92d8);
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            margin-top: 5px;
+            padding-left: 5px;
+        }
+        .tab {
+            padding: 5px 15px;
+            background-color: #e1e1e1;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            cursor: pointer;
+            margin-right: 2px;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+        }
+        .tab.active {
+            background-color: #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: -1px;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-top: none;
+            min-height: 400px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        fieldset {
+            border: 1px solid #bfbfbf;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+        }
+        legend {
+            color: #0033cc;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        .form-row {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .form-row label {
+            width: 180px;
+            display: inline-block;
+        }
+        input[type="text"], input[type="number"], select {
+            border: 1px solid #a0a0a0;
+            padding: 4px;
+            width: 150px;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        .btn-panel {
+            text-align: right;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            background-color: #e9e9e9;
+        }
+        button {
+            background-color: #e1e1e1;
+            border: 1px solid #adadad;
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        button:hover { background-color: #d4d4d4; }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            border: 1px solid #c0c0c0;
+            color: #0058a3;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e6ea;
+        }
+
+        .readonly-info {
+            background-color: #eef6ff;
+            border: 1px solid #b3d4fc;
+            padding: 5px;
+            color: #003399;
+            font-weight: bold;
+            width: 300px;
+            margin-left: 10px;
+        }
+        
+        /* DBGrid Estilo Delphi */
+        table.dbgrid {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border: 1px solid #999;
+        }
+        table.dbgrid th {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 6px;
+            font-weight: normal;
+            text-align: left;
+            border-bottom: 2px solid #a0a0a0;
+        }
+        table.dbgrid td {
+            border: 1px dotted #ccc;
+            padding: 6px;
+            vertical-align: middle;
+        }
+        
+        /* Pintura de Linhas (Grid Custom Draw) */
+        .row-red { background-color: #ffcccc; color: #990000; font-weight: bold; }
+        .row-yellow { background-color: #fff4cc; color: #886600; }
+        .row-green { background-color: #ccffcc; color: #006600; }
+        
+        .restricted-badge {
+            float: right;
+            background-color: #cc0000;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+
+        /* Botão Ação na Grid */
+        .btn-grid {
+            background-color: #fff;
+            border: 1px solid #886600;
+            color: #886600;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-grid:hover {
+            background-color: #ffe680;
+        }
+
+        .btn-grid-blue {
+            background-color: #eef6ff;
+            border: 1px solid #0058a3;
+            color: #0058a3;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-grid-blue:hover {
+            background-color: #d0e3f7;
+        }
+        
+        .prenota-info {
+            background-color: #fff;
+            border: 1px solid #990000;
+            color: #990000;
+            padding: 3px 8px;
+            font-size: 11px;
+            display: inline-block;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="window">
+    <div class="title-bar">
+        <span>WMS SIL - Gestão de Ressuprimento ANVISA</span>
+        <span>[X]</span>
+    </div>
+
+    <div class="tabs">
+        <div class="tab" onclick="openTab('tab1', this)">1. Cadastro e Regras (Material)</div>
+        <div class="tab" onclick="openTab('tab2', this)">2. Capacidade Posição <span style="color:red;font-size:10px;">🔒</span></div>
+        <div class="tab" onclick="openTab('tab3', this)">3. Gestão</div>
+        <div class="tab active" onclick="openTab('tab4', this)">4. Pendência de Guarda</div>
+    </div>
+
+    <div id="tab1" class="tab-content">
+        <fieldset>
+            <legend>Inclusão Manual de SKU</legend>
+            <div class="form-row">
+                <label>Código SKU:</label>
+                <input type="text" value="COTMMK5020" style="width: 120px;">
+                <button style="margin-left: 5px;">🔍 Buscar</button>
+            </div>
+            
+            <div class="form-row">
+                <label>Descrição do Produto:</label>
+                <input type="text" value="PERFUME MASCULINO 100ML" readonly style="background-color: #e9e9e9; width: 300px;">
+            </div>
+            <div class="form-row">
+                <label>Atributos Críticos:</label>
+                <div class="readonly-info">
+                    ⚠️ Item Perecível - Exige Controle de Lote e Validade (FEFO)
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+
+            <div class="form-row">
+                <label>Elegível para Ressuprimento:</label>
+                <input type="checkbox" id="chkMonitorar" checked> SIM
+            </div>
+            <div class="form-row">
+                <label>Curva Logística (ABC):</label>
+                <select>
+                    <option value="A" selected>Curva A (Exclusivo)</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Estoque Mínimo (Gatilho):</label>
+                <input type="number" value="60">
+            </div>
+            <div class="form-row">
+                <label>Percentual de Ressuprimento:</label>
+                <input type="number" value="30" style="width: 60px;"> %
+            </div>
+            <div class="form-row">
+                <label>E-mails de Alerta:</label>
+                <input type="text" value="logistica@coty.com.br" style="width: 300px;">
+            </div>
+            <div style="text-align: right;">
+                <button>➕ Adicionar Parâmetro</button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Importação em Massa (Arquivo)</legend>
+            <div class="form-row">
+                <label>Selecione o arquivo CSV/XLS:</label>
+                <input type="file" style="border: none; width: 250px;">
+                <button>📥 Importar Dados</button>
+                <button class="btn-secondary" style="margin-left: 10px;">📄 Baixar Arquivo Padrão</button>
+            </div>
+        </fieldset>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <div style="margin-bottom: 15px;">
+            <span class="restricted-badge">ACESSO RESTRITO: SUPERVISÃO</span>
+            <button style="font-weight: bold; color: #0058a3;">📋 Exibir Posições de Ressuprimento</button>
+        </div>
+
+        <table class="dbgrid">
+            <thead>
+                <tr>
+                    <th>Endereço (Posição)</th>
+                    <th>SKU Associado</th>
+                    <th>Qtd Máxima de SKUs (Mix)</th>
+                    <th>Capacidade Volumétrica (Unds)</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MESANINO-07-A-01</td>
+                    <td>COTMMK5020</td>
+                    <td><input type="number" value="1" style="width: 50px;"></td>
+                    <td><input type="number" value="200" style="width: 80px;"></td>
+                    <td><button style="padding: 2px 10px;">Salvar</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <div style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+            <div><strong>Tela: Gestão de Entradas e Prioridades (Filtro Ativo: Curva A)</strong></div>
+            <div>Cliente: [Coty] | Unidade: [Filial Sanca]</div>
+        </div>
+        
+        <table class="dbgrid">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Descrição</th>
+                    <th>Qtd. Recebida</th>
+                    <th>Destino Sugerido</th>
+                    <th>Motivo do Direcionamento</th>
+                    <th>Status / Ação Manual</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="row-red">
+                    <td>COTMMK5020</td>
+                    <td>PERFUME MASCULINO 100ML</td>
+                    <td>140</td>
+                    <td>MESA - ANVISA FRAC.</td>
+                    <td>Abaixo do Mín. / Posição Livre</td>
+                    <td><span class="prenota-info">Prenota Gerada: #90452</span></td>
+                </tr>
+                <tr class="row-yellow">
+                    <td>COTMMK5021</td>
+                    <td>BASE LIQUIDA MATTE</td>
+                    <td>100</td>
+                    <td>ESTOQUE ANVISA COMUM</td>
+                    <td>Elegível, posição não crítica</td>
+                    <td><button class="btn-grid">⚡ Gerar Ressuprimento</button></td>
+                </tr>
+                <tr class="row-green">
+                    <td>COTMMK5022</td>
+                    <td>CREME CORPORAL 200G</td>
+                    <td>500</td>
+                    <td>ESTOQUE ANVISA COMUM</td>
+                    <td>Mesanino 100% Abastecido</td>
+                    <td>Guardar no Pulmão</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <fieldset style="margin-top: 20px; background-color: #f9f9f9;">
+            <legend>Legenda de Cores (Prioridade de Guarda - Somente Curva A)</legend>
+            <div style="margin-bottom: 5px; padding: 3px;" class="row-red"><b>Vermelho (Crítico):</b> Sobe direto ao mesanino. Sistema gera a Prenota de Ressuprimento automaticamente para rastreio.</div>
+            <div style="margin-bottom: 5px; padding: 3px;" class="row-yellow"><b>Amarelo (Atenção):</b> Pode ir pro pulmão, mas o operador tem o botão <b>"Gerar Ressuprimento"</b> para forçar a subida caso haja urgência.</div>
+            <div style="padding: 3px;" class="row-green"><b>Verde (Normal):</b> Posição de picking já está abastecida. Armazenar normalmente no estoque comum (pulmão).</div>
+        </fieldset>
+    </div>
+
+    <div id="tab4" class="tab-content active">
+        <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Fila de Alocação Física (Ressuprimento)</strong><br>
+                <span style="color: #666; font-size: 11px;">Itens liberados pela Gestão aguardando guarda física no Mesanino ANVISA.</span>
+            </div>
+            <div>
+                <button>🔄 Atualizar Fila</button>
+            </div>
+        </div>
+
+        <table class="dbgrid">
+            <thead>
+                <tr>
+                    <th>Doc / Prenota</th>
+                    <th>SKU</th>
+                    <th>Descrição</th>
+                    <th>Lote / Validade</th>
+                    <th>Quantidade a Alocar</th>
+                    <th>Endereço Destino</th>
+                    <th style="text-align: center;">Ação Operacional</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#90452</td>
+                    <td>COTMMK5020</td>
+                    <td>PERFUME MASCULINO 100ML</td>
+                    <td>L: AB123 | V: 12/2026</td>
+                    <td><strong style="color: #0058a3; font-size: 13px;">140 CX</strong></td>
+                    <td>MESANINO-07-A-01</td>
+                    <td style="text-align: center;">
+                        <button class="btn-grid-blue">📥 Alocar Ressuprimento</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#90453</td>
+                    <td>COTMMK5021</td>
+                    <td>BASE LIQUIDA MATTE</td>
+                    <td>L: ZY998 | V: 08/2025</td>
+                    <td><strong style="color: #0058a3; font-size: 13px;">50 CX</strong></td>
+                    <td>MESANINO-07-B-05</td>
+                    <td style="text-align: center;">
+                        <button class="btn-grid-blue">📥 Alocar Ressuprimento</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 15px; background-color: #fffbdd; border: 1px solid #e5d271; padding: 10px; border-radius: 3px; color: #756000;">
+            <strong>Aviso Operacional:</strong> Ao clicar em "Alocar Ressuprimento", o sistema confirmará a guarda física na posição e o saldo estará imediatamente disponível para a equipe de Picking. (Controle FEFO Ativo [cite: 11, 139, 141]).
+        </div>
+    </div>
+
+    <div class="btn-panel">
+        <button style="float: left;">Sair</button>
+        <button>Gravar Alterações</button>
+    </div>
+</div>
+
+<script>
+    function openTab(tabId, element) {
+        document.querySelectorAll('.tab-content').forEach(function(content) {
+            content.classList.remove('active');
+        });
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.add('active');
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
